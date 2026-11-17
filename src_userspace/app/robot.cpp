@@ -1,11 +1,11 @@
 #include <iostream>
 #include <unistd.h>
-#include <cstdint>
-#include "u_socket.hpp"
+#include "u_socket_server.hpp"
 #include <thread>
 #include <iomanip>
+#include <string>
+#include "a_common.hpp"
 
-constexpr std::uint16_t SocketRcvBufLen = 1000;
 static int comms_slave_worker(void);
 static int controller_worker(void);
 
@@ -36,18 +36,17 @@ static int comms_slave_worker(void){
 
         const std::string socket_path = "/tmp/robot_controller.sock";
             
-        Socket socket{AF_UNIX, socket_path};
+        SocketServer socket_server_fd{AF_UNIX, socket_path};
 
         while(1){
-            FileDescriptor client_fd = socket.accept_connection();
-
+            FileDescriptor client_fd{socket_server_fd.accept_connection()};
             
             while (1) {
-                std::uint8_t buf[SocketRcvBufLen];
+                uint8_t buf[SocketRcvBufLen];
 
                 ssize_t bytes_received = ::recv(client_fd.get(), buf, sizeof(buf), 0);
 
-                if (bytes_received == -1) {
+                if (bytes_received < 0) {
                     throw std::system_error{
                         errno,
                         std::generic_category(),
@@ -55,35 +54,46 @@ static int comms_slave_worker(void){
                     };
                 }
 
-                if (bytes_received == 0) {
+                if(bytes_received == 0) {
                     std::cerr << "Client disconnected. Client fd = "
                             << client_fd.get() << '\n';
                     break;
                 }
 
                 std::cout << "Bytes received (" << bytes_received << "):\n";
-
+                
                 // print ascii
                 std::cout << "Hex-\n";
                 for (ssize_t i = 0; i < bytes_received; ++i) {
                     std::cout << "0x"
-                            << std::hex
-                            << std::uppercase
-                            << std::setw(2)
-                            << std::setfill('0')
-                            << static_cast<unsigned int>(buf[i])
-                            << ' ';
+                    << std::hex
+                    << std::uppercase
+                    << std::setw(2)
+                    << std::setfill('0')
+                    << static_cast<unsigned int>(buf[i])
+                    << ' ';
                 }
                 std::cout << "\n";
+                
+                std::string string_received{reinterpret_cast<const char*>(buf),
+                                            static_cast<std::size_t>(bytes_received)};
+                if(string_received == "PING"){
+                    std::cout << "PING received" << std::endl;
 
-                // print ascii
-                std::cout << "Ascii-\n";
-                std::cout.write(
-                    reinterpret_cast<const char*>(buf),
-                    bytes_received
-                );
-
-                std::cout << std::dec << '\n';
+                    const char message[] = "PONG";
+                    ssize_t bytes_sent{::send(client_fd.get(),
+                                            message,
+                                            strlen(message),
+                                            MSG_NOSIGNAL)};
+                    if(bytes_sent <= 0){
+                        throw std::system_error{
+                            errno,
+                            std::generic_category(),
+                            "Error in sending response on socket"
+                        };
+                    }
+                    
+                }
             }
 
         }
