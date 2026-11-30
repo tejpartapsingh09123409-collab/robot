@@ -1,17 +1,25 @@
+
 {
   "configurations": [
     {
       "name": "linux-gcc-x64",
       "includePath": [
-        "${workspaceFolder}/**"
+        "${workspaceFolder}/src_userspace",
+        "${workspaceFolder}/src_userspace/**",
+        "${workspaceFolder}/src_kernel",
+        "${workspaceFolder}/src_kernel/**"
       ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/src_userspace",
+          "${workspaceFolder}/src_kernel"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
       "compilerPath": "/usr/bin/gcc",
       "cStandard": "${default}",
       "cppStandard": "${default}",
-      "intelliSenseMode": "linux-gcc-x64",
-      "compilerArgs": [
-        ""
-      ]
+      "intelliSenseMode": "linux-gcc-x64"
     }
   ],
   "version": 4

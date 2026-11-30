@@ -228,7 +228,7 @@ static int led_spi_set_all(struct spi_device *spi, const u8 rgb[3])
     for (led = 0; led < 4; led++) {
 
         /*
-         * Freenove uses GRB ordering.
+         * Leds uses GRB ordering.
          *
          * Red:
          * G = 0x00

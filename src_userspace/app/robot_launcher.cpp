@@ -27,19 +27,18 @@ int main(){
             std::cerr << "COMMS host forked: PID = " << getpid() << 
                     ", PPID = " << getppid() << '\n' << std::flush;
 
-            char *args[] = {nullptr};
-
-            char *env[] = {
+            char *args[] = {
+                const_cast<char *>("robot_comms_host"),
                 nullptr
             };
 
-            execve("./bin/robot_comms_host", args, env);
+            execvp(args[0], args);
 
             // Reached only if execve fails
             throw std::system_error(
                 errno,
                 std::generic_category(),
-                "comms host execve failed"
+                "comms host execvp failed"
             );
         }
         else{
@@ -60,19 +59,18 @@ int main(){
                 std::cerr << "robot forked: PID = " << getpid() << 
                         ", PPID = " << getppid() << '\n' << std::flush;
 
-                char *args[] = {nullptr};
-
-                char *env[] = {
+                char *args[] = {
+                    const_cast<char *>("robot"),
                     nullptr
                 };
 
-                execve("./bin/robot", args, env);
+                execvp(args[0], args);
 
                 // Reached only if execve fails
                 throw std::system_error(
                     errno,
                     std::generic_category(),
-                    "robot execve failed"
+                    "robot execvp failed"
                 );
             }
             else{

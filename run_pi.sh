@@ -1,21 +1,18 @@
 #!/bin/bash
 
-set -e
+PI_IP="192.168.2.45"
+PI_USER="root"
 
-PI=tej@192.168.2.45
+echo "Waiting for Raspberry Pi SSH server..."
 
-ssh "$PI" '
+while ! nc -z -w 2 "$PI_IP" 22 2>/dev/null; do
+    echo "Pi SSH server not ready. Retrying..."
+    sleep 2
+done
 
-ROBOT_DIR=/home/tej/robot
+echo "SSH server is ready."
+echo "Connecting to Raspberry Pi..."
 
-echo "Entering kernel src"
-cd "$ROBOT_DIR/src_kernel/driver"
-echo "Compiling kernel src"
-make
-
-echo "Entering userspace src"
-cd "$ROBOT_DIR/src_userspace/"
-echo "Compiling userspace src"
-make
-
-'
+exec ssh -o BatchMode=no \
+         -o StrictHostKeyChecking=ask \
+         "$PI_USER@$PI_IP"

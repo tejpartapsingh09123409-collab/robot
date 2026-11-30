@@ -91,7 +91,16 @@ int main(){
             
         }
 
-        ::sleep(1);
+
+        // sleep for 10ms
+        timespec duration{0, 10000000};
+
+        clock_nanosleep(
+            CLOCK_MONOTONIC,
+            0,
+            &duration,
+            nullptr
+        );
     }
 
 

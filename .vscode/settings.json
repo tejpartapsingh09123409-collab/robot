@@ -48,12 +48,34 @@
     "**/.*",
     "**/.*/**",
     "**/.vscode",
-    "**/.vscode/**"
+    "**/.vscode/**",
+    "**/yocto/tmp/**",
+    "**/yocto/build-pi/tmp/**",
+    "**/yocto/build-pi/sstate-cache/**",
+    "**/yocto/build-pi/downloads/**"
   ],
   "C_Cpp_Runner.useAddressSanitizer": false,
   "C_Cpp_Runner.useUndefinedSanitizer": false,
   "C_Cpp_Runner.useLeakSanitizer": false,
   "C_Cpp_Runner.showCompilationTime": false,
   "C_Cpp_Runner.useLinkTimeOptimization": false,
-  "C_Cpp_Runner.msvcSecureNoWarnings": false
+  "C_Cpp_Runner.msvcSecureNoWarnings": false,
+  "files.watcherExclude": {
+    "**/yocto/tmp/**": true,
+    "**/yocto/build-pi/tmp/**": true,
+    "**/yocto/build-pi/sstate-cache/**": true,
+    "**/yocto/build-pi/downloads/**": true
+  },
+  "search.exclude": {
+    "**/yocto/tmp/**": true,
+    "**/yocto/build-pi/tmp/**": true,
+    "**/yocto/build-pi/sstate-cache/**": true,
+    "**/yocto/build-pi/downloads/**": true
+  },
+  "C_Cpp.files.exclude": {
+    "**/yocto/tmp/**": true,
+    "**/yocto/build-pi/tmp/**": true,
+    "**/yocto/build-pi/sstate-cache/**": true,
+    "**/yocto/build-pi/downloads/**": true
+  }
 }

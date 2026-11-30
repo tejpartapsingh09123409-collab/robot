@@ -67,3 +67,5 @@ robot_captures/
 /yocto/cache/
 /yocto/bitbake-cookerdaemon.log
 /yocto/conf/
+yocto/backup/
+yocto/build/
