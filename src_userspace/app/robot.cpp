@@ -36,7 +36,7 @@ static int comms_slave_worker(void){
 
         const std::string socket_path = "/tmp/robot_controller.sock";
             
-        SocketServer socket_server_fd{AF_UNIX, socket_path};
+        UnixSocketServer socket_server_fd{socket_path};
 
         while(1){
             FileDescriptor client_fd{socket_server_fd.accept_connection()};
